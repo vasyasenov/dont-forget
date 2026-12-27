@@ -1,27 +1,43 @@
-export const areas = {
-  town: { name: 'Business, education and community', short: 'Community', color: '#d31f3a', ink: '#ffffff', say: 'Local firms, schools and neighbours, in one place you can actually follow.', list: [['Street party, Mill Lane', 'Event', 'Saturday 16 January. Four people still needed for tables.'], ['Reading volunteers', 'People', 'Two mornings a week at a primary school.'], ['Bookkeeper, evenings', 'Service', 'VAT returns and year-end accounts for sole traders.'], ['Beginners’ Spanish', 'Event', 'Ten Tuesdays at the library, from 19 January.'], ['New to the area', 'People', 'A monthly coffee for anyone who has just moved.']] },
-  health: { name: 'Health, lifestyle and technology', short: 'Health', color: '#00705e', ink: '#ffffff', say: 'Appointments, habits and the gadgets that are meant to help with both.', list: [['Walk and talk', 'Event', 'Sundays at ten, flat route, dogs welcome.'], ['Tablet help at home', 'Service', 'Someone patient to set up video calls.'], ['Carers’ circle', 'People', 'For anyone looking after a parent or partner.'], ['Quit smoking group', 'People', 'Eight weeks, Thursday evenings, online or in the room.'], ['Eye tests, late opening', 'Service', 'Until eight on Wednesdays.']] },
-  out: { name: 'Travel, shopping and local services', short: 'Travel and shops', color: '#ffb000', ink: '#16214a', say: 'Trips, deliveries and the plumber who turned up last time.', list: [['House sitter swap', 'People', 'Water my plants in May and I will feed your cat in June.'], ['Boiler service', 'Service', 'Book the yearly check before the first frost.'], ['Saturday market', 'Event', 'Twenty stalls, every week, by the station.'], ['Airport lift share', 'People', 'Split the fare with someone on the same flight.'], ['Shoe and bag repair', 'Service', 'Leave it in the morning, collect it after work.']] },
+// Sample people, groups and dates
+export const eras = {
+  past: ['1962', 'Rose plants an apple tree with her dad. The photo sat in a shoebox. Now it is in her vault.'],
+  present: ['2026', 'Rose records her will under the same tree. She says what should happen, and why.'],
+  eternity: ['2061', 'Her great-grandchildren hear the story from Rose herself.'],
 };
-export const things = [
-  { id: 'vat', t: 'VAT return', area: 'town', on: '2027-02-07', share: 'your bookkeeper', keep: 'Receipts and last year’s return' },
-  { id: 'party', t: 'Street party', area: 'town', on: '2027-01-16', share: 'eleven neighbours', keep: 'The road closure letter' },
-  { id: 'mum', t: 'Mum’s check-up', area: 'health', on: '2027-01-12', share: 'your sister', keep: 'Appointment letter and list of tablets' },
-  { id: 'eyes', t: 'Eye test', area: 'health', on: '2027-02-24', share: 'nobody, it is yours', keep: 'Your prescription' },
-  { id: 'passport', t: 'Passport renewal', area: 'out', on: '2027-03-03', share: 'whoever is travelling', keep: 'A scan of the old passport' },
-  { id: 'boiler', t: 'Boiler service', area: 'out', on: '2027-01-28', share: 'your tenant', keep: 'The safety certificate' },
+export const pillars = [
+  ['Video wills', 'Say it in your own words. We write it down, you sign the paper with two witnesses, and both go into the vault.', '#will', 'See how a video will works', '#6a2bd9'],
+  ['Eternal social media', 'Photos, stories and the accounts you already have, on a family page that stays open.', '#family', 'Visit a family page', '#b5329b'],
+  ['LostDoc Vault', 'Policies, deeds, old film, the letter nobody can ever find. You choose who opens each one, and when.', '#vault', 'Look inside the vault', '#d42a4e'],
 ];
-export const plan = (ids) => things.filter((x) => ids.includes(x.id)).sort((a, b) => (a.on < b.on ? -1 : 1));
+export const areas = {
+  town: { name: 'Business, Education and Community', say: 'Schools, shops and streets, remembered by the people who were there.', color: '#6a2bd9', list: [['Mill Lane School, class of 1974', 'Place', 'Forty years of photos, and still arguing about the football.'], ['Harbour Street bakery', 'Business', 'Three generations behind one counter. Recipes included.'], ['Allotment society', 'Club', 'Minutes, prize marrows and who planted the pear trees.'], ['The old picture house', 'Place', 'Tickets, posters and first dates.'], ['Rope works apprentices', 'Business', 'What the job was like, told by the last ones to learn it.']] },
+  health: { name: 'Health, Lifestyle and Technology', say: 'The people who kept us well, and the things we did with the time.', color: '#a02888', list: [['Carers’ circle', 'Club', 'For anyone looking after a parent or partner.'], ['Sea swimmers, all year', 'Club', 'Every cold morning since 1988.'], ['The village surgery', 'Place', 'Doctors, nurses and the famous waiting room.'], ['Home computer club', 'Club', 'Programs typed in by hand, saved from old tapes.'], ['The corner chemist', 'Business', 'Knew every family by name.']] },
+  out: { name: 'Travel, Shopping and Local Services', say: 'Holidays, market days and the garage that always fixed it.', color: '#c4264a', list: [['Night train travellers', 'Club', 'Diaries, tickets and timetables.'], ['Saturday market', 'Place', 'Fifty years of stalls, one square.'], ['Family garage', 'Business', 'Every car we ever kept going.'], ['Campsite regulars', 'Place', 'Same pitch, same fortnight, every August.'], ['Shoe repairs since 1961', 'Business', 'The shop, the tools and the stories.']] },
+};
 export const near = (area, kind) => areas[area].list.filter((x) => !kind || x[1] === kind);
-export const papers = [
-  { id: 1, t: 'Passport', kind: 'Identity', ends: '2027-06-03', who: ['Anna'] },
-  { id: 2, t: 'Will and executor letter', kind: 'Family', ends: '', who: ['Anna', 'Solicitor'] },
-  { id: 3, t: 'Boiler safety certificate', kind: 'Home', ends: '2027-01-28', who: ['Tenant'] },
-  { id: 4, t: 'Letter from HMRC, scanned by myUKpost', kind: 'Post', ends: '2027-01-31', who: [] },
+// Video will: the paper is only ready for the vault when it is read, signed and witnessed twice
+export const freshWill = () => ({ recorded: false, read: false, signed: false, witnesses: [false, false], stored: false });
+export const next = (w) => (!w.recorded ? 'record' : !w.read ? 'read' : !w.signed || w.witnesses.some((x) => !x) ? 'sign' : !w.stored ? 'store' : 'done');
+export const act = (w, what, i = 0) => { const n = next(w); if (what === 'record' && n === 'record') return { ...w, recorded: true }; if (what === 'read' && n === 'read') return { ...w, read: true }; if (what === 'sign' && n === 'sign') return { ...w, signed: true }; if (what === 'witness' && n === 'sign' && w.signed) return { ...w, witnesses: w.witnesses.map((x, j) => x || j === i) }; if (what === 'store' && n === 'store') return { ...w, stored: true }; return w; };
+// Family page: each post has a level, each visitor sees up to their own
+export const levels = ['Only me', 'Family', 'Groups', 'Everyone'];
+export const viewers = { Rose: 0, Family: 1, 'Group member': 2, Anyone: 3 };
+export const posts = [
+  { id: 1, when: 'December 2026', kind: 'video', t: 'Why the house goes to Anna', s: 'Part of my video will. Four minutes.', level: 0 },
+  { id: 2, when: 'August 2019', kind: 'photo', t: 'Two hundred apples', s: 'One tree, one ladder, one very sore back.', level: 1 },
+  { id: 3, when: 'March 1998', kind: 'voice', t: 'Mum’s pastry, in her voice', s: 'Recorded on the kitchen tape player. Cold butter, colder hands.', level: 3 },
+  { id: 4, when: 'June 1974', kind: 'group', t: 'Last day at Mill Lane School', s: 'Shared with the class of 1974.', level: 2 },
+  { id: 5, when: 'April 1962', kind: 'photo', t: 'The day we planted it', s: 'Dad dug. I held the tree.', level: 3 },
 ];
-export const people = ['Anna', 'Solicitor', 'Tenant'];
-export const daysLeft = (d, today) => Math.round((Date.parse(d) - Date.parse(today)) / 864e5);
-export const toggle = (list, name) => (list.includes(name) ? list.filter((x) => x !== name) : [...list, name]);
+export const seen = (list, viewer) => list.filter((p) => p.level >= viewers[viewer]);
+export const items = [
+  { id: 1, t: 'Will, signed and witnessed', kind: 'sign', who: 'Anna', when: 'after' },
+  { id: 2, t: 'Life insurance policy', kind: 'vault', who: 'Anna', when: 'after' },
+  { id: 3, t: 'Wedding film, scanned from Super 8', kind: 'video', who: 'Family', when: 'now' },
+  { id: 4, t: 'Letter from the council, sent by myUKpost', kind: 'letter', who: 'Nobody', when: 'now' },
+];
+export const people = ['Nobody', 'Anna', 'Family', 'Solicitor'];
+export const access = (x) => (x.who === 'Nobody' ? 'Only Rose can open this' : `${x.who} can open this ${x.when === 'now' ? 'now' : 'after Rose has passed'}`);
 // Prices from myukpost.com/prices: £20 a month, £1.95 a letter, £1 a page scanned
 export const post = (letters, pages) => { const n = (v) => Math.max(0, Math.min(500, Math.floor(+v) || 0)); const l = n(letters), p = n(pages); return { letters: l, pages: p, total: Math.round((20 + l * 1.95 + p * 1) * 100) / 100 }; };
 const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
